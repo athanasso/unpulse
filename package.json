@@ -21,6 +21,6 @@
     "ios": "expo run:ios",
     "typecheck": "tsc --noEmit"
   },
-  "private": true
+  "private": true,
+  "license": "MIT"
 }
-
