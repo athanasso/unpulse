@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   StyleSheet,
 } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../context/ThemeContext';
 import { PrivilegeStatus, ExecutionMode } from '../types/unpulse';
 import { BorderRadius, Spacing } from '../constants/theme';
@@ -69,7 +70,7 @@ export const Header: React.FC<HeaderProps> = ({
       <View style={styles.topRow}>
         <View style={styles.brandContainer}>
           <Text style={[styles.brandTitle, { color: colors.text }]}>
-            ⚡ Un<Text style={{ color: colors.primary }}>Pulse</Text>
+            Un<Text style={{ color: colors.primary }}>Pulse</Text>
           </Text>
           <TouchableOpacity
             style={[styles.modeChip, { borderColor: getModeColor(), backgroundColor: colors.surface }]}
@@ -87,6 +88,9 @@ export const Header: React.FC<HeaderProps> = ({
             style={[
               styles.privilegePill,
               {
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: 4,
                 backgroundColor: status.shizukuGranted
                   ? colors.successSurface
                   : colors.surface,
@@ -96,13 +100,18 @@ export const Header: React.FC<HeaderProps> = ({
             onPress={onOpenPrivilegeHelp}
             activeOpacity={0.7}
           >
+            <Ionicons
+              name={status.shizukuGranted ? 'shield-checkmark-outline' : 'shield-outline'}
+              size={12}
+              color={status.shizukuGranted ? colors.success : colors.textMuted}
+            />
             <Text
               style={[
                 styles.privilegeText,
                 { color: status.shizukuGranted ? colors.success : colors.textMuted },
               ]}
             >
-              🛡️ {status.shizukuGranted ? 'Shizuku' : 'No Shizuku'}
+              {status.shizukuGranted ? 'Shizuku' : 'No Shizuku'}
             </Text>
           </TouchableOpacity>
 
@@ -111,6 +120,9 @@ export const Header: React.FC<HeaderProps> = ({
             style={[
               styles.privilegePill,
               {
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: 4,
                 backgroundColor: status.rootGranted
                   ? colors.dangerSurface
                   : colors.surface,
@@ -120,13 +132,18 @@ export const Header: React.FC<HeaderProps> = ({
             onPress={onOpenPrivilegeHelp}
             activeOpacity={0.7}
           >
+            <Ionicons
+              name="terminal-outline"
+              size={12}
+              color={status.rootGranted ? colors.danger : colors.textMuted}
+            />
             <Text
               style={[
                 styles.privilegeText,
                 { color: status.rootGranted ? colors.danger : colors.textMuted },
               ]}
             >
-              ⚡ {status.rootGranted ? 'Root' : 'No Root'}
+              {status.rootGranted ? 'Root' : 'No Root'}
             </Text>
           </TouchableOpacity>
 
@@ -142,9 +159,13 @@ export const Header: React.FC<HeaderProps> = ({
             onPress={onToggleBatchMode}
             activeOpacity={0.7}
           >
-            <Text style={[styles.iconButtonText, { color: batchMode ? '#000' : colors.text }]}>
-              {batchMode ? `✓ (${selectedCount})` : '☑'}
-            </Text>
+            {batchMode ? (
+              <Text style={[styles.iconButtonText, { color: '#000' }]}>
+                {selectedCount}
+              </Text>
+            ) : (
+              <Ionicons name="checkbox-outline" size={16} color={colors.text} />
+            )}
           </TouchableOpacity>
 
           {/* Settings */}
@@ -153,14 +174,14 @@ export const Header: React.FC<HeaderProps> = ({
             onPress={onOpenSettings}
             activeOpacity={0.7}
           >
-            <Text style={[styles.iconButtonText, { color: colors.text }]}>⚙️</Text>
+            <Ionicons name="settings-outline" size={16} color={colors.text} />
           </TouchableOpacity>
         </View>
       </View>
 
       {/* Search Input */}
       <View style={[styles.searchBox, { backgroundColor: colors.inputBackground, borderColor: colors.inputBorder }]}>
-        <Text style={styles.searchIcon}>🔍</Text>
+        <Ionicons name="search" size={15} color={colors.textMuted} style={styles.searchIcon} />
         <TextInput
           style={[styles.searchInput, { color: colors.text }]}
           placeholder="Search by app name or package (e.g. bixby, facebook)..."
@@ -192,6 +213,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    flexWrap: 'wrap',
+    gap: Spacing.sm,
     marginBottom: Spacing.md,
   },
   brandContainer: {
@@ -226,6 +249,8 @@ const styles = StyleSheet.create({
   actionsRow: {
     flexDirection: 'row',
     alignItems: 'center',
+    flexWrap: 'wrap',
+    flexShrink: 1,
     gap: 6,
   },
   privilegePill: {

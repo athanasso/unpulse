@@ -2,7 +2,10 @@ node_modules/
 .expo/
 dist/
 android/.gradle/
+android/app/.cxx/
 android/app/build/
+android/app/src/debug/
+android/app/src/debugOptimized/
 android/build/
 *.apk
 *.aab

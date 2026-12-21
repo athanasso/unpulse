@@ -4,6 +4,7 @@ import {
   Text,
   Modal,
   TouchableOpacity,
+  ScrollView,
   StyleSheet,
 } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
@@ -85,7 +86,7 @@ export const ModeSelectorModal: React.FC<ModeSelectorModalProps> = ({
             </TouchableOpacity>
           </View>
 
-          <View style={styles.list}>
+          <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.list}>
             {options.map((opt) => {
               const isSelected = currentMode === opt.mode;
               return (
@@ -143,7 +144,7 @@ export const ModeSelectorModal: React.FC<ModeSelectorModalProps> = ({
                 </TouchableOpacity>
               );
             })}
-          </View>
+          </ScrollView>
         </View>
       </View>
     </Modal>
@@ -161,6 +162,10 @@ const styles = StyleSheet.create({
     borderRadius: BorderRadius.xl,
     borderWidth: 1,
     padding: Spacing.lg,
+    maxHeight: '85%',
+    width: '100%',
+    maxWidth: 520,
+    alignSelf: 'center',
   },
   header: {
     flexDirection: 'row',

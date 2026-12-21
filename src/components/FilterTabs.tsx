@@ -6,6 +6,7 @@ import {
   ScrollView,
   StyleSheet,
 } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../context/ThemeContext';
 import { FilterCategory, SortOption, SortDirection } from '../types/unpulse';
 import { BorderRadius, Spacing } from '../constants/theme';
@@ -29,13 +30,13 @@ export const FilterTabs: React.FC<FilterTabsProps> = ({
 }) => {
   const { colors } = useTheme();
 
-  const tabs: { key: FilterCategory; label: string; icon: string }[] = [
-    { key: 'all', label: 'All', icon: '📱' },
-    { key: 'user', label: 'User', icon: '👤' },
-    { key: 'system', label: 'System', icon: '⚙️' },
-    { key: 'bloat', label: 'Bloatware', icon: '🛡️' },
-    { key: 'frozen', label: 'Frozen', icon: '❄️' },
-    { key: 'uninstalled', label: 'Uninstalled', icon: '♻️' },
+  const tabs: { key: FilterCategory; label: string; icon: keyof typeof Ionicons.glyphMap }[] = [
+    { key: 'all', label: 'All', icon: 'apps-outline' },
+    { key: 'user', label: 'User', icon: 'person-outline' },
+    { key: 'system', label: 'System', icon: 'settings-outline' },
+    { key: 'bloat', label: 'Bloatware', icon: 'shield-outline' },
+    { key: 'frozen', label: 'Frozen', icon: 'snow-outline' },
+    { key: 'uninstalled', label: 'Uninstalled', icon: 'refresh-outline' },
   ];
 
   const getSortLabel = () => {
@@ -75,7 +76,12 @@ export const FilterTabs: React.FC<FilterTabsProps> = ({
               onPress={() => onTabChange(tab.key)}
               activeOpacity={0.7}
             >
-              <Text style={styles.tabIcon}>{tab.icon}</Text>
+              <Ionicons
+                name={tab.icon}
+                size={13}
+                color={isActive ? '#070B14' : colors.textSecondary}
+                style={styles.tabIcon}
+              />
               <Text
                 style={[
                   styles.tabLabel,

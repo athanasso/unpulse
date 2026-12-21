@@ -11,6 +11,7 @@ import {
   ActivityIndicator,
 } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
+import { Ionicons } from '@expo/vector-icons';
 import { AppInfo, ExecutionMode } from '../types/unpulse';
 import { UnPulseBridge } from '../native/UnPulseBridge';
 import { BorderRadius, Spacing } from '../constants/theme';
@@ -322,7 +323,7 @@ export const AppDetailModal: React.FC<AppDetailModalProps> = ({
                     style={[styles.actionBtn, { backgroundColor: colors.card, borderColor: colors.cardBorder }]}
                     onPress={() => UnPulseBridge.launchApp(app.packageName)}
                   >
-                    <Text style={styles.actionBtnIcon}>🚀</Text>
+                    <Ionicons name="open-outline" size={18} color={colors.text} style={styles.actionBtnIcon} />
                     <Text style={[styles.actionBtnText, { color: colors.text }]}>Launch</Text>
                   </TouchableOpacity>
 
@@ -330,7 +331,7 @@ export const AppDetailModal: React.FC<AppDetailModalProps> = ({
                     style={[styles.actionBtn, { backgroundColor: colors.card, borderColor: colors.cardBorder }]}
                     onPress={() => UnPulseBridge.openAppDetails(app.packageName)}
                   >
-                    <Text style={styles.actionBtnIcon}>ℹ️</Text>
+                    <Ionicons name="information-circle-outline" size={18} color={colors.text} style={styles.actionBtnIcon} />
                     <Text style={[styles.actionBtnText, { color: colors.text }]}>System Info</Text>
                   </TouchableOpacity>
 
@@ -338,7 +339,12 @@ export const AppDetailModal: React.FC<AppDetailModalProps> = ({
                     style={[styles.actionBtn, { backgroundColor: colors.card, borderColor: colors.cardBorder }]}
                     onPress={handleToggleFreeze}
                   >
-                    <Text style={styles.actionBtnIcon}>{app.isEnabled ? '❄️' : '☀️'}</Text>
+                    <Ionicons
+                      name={app.isEnabled ? 'snow-outline' : 'sunny-outline'}
+                      size={18}
+                      color={colors.text}
+                      style={styles.actionBtnIcon}
+                    />
                     <Text style={[styles.actionBtnText, { color: colors.text }]}>
                       {app.isEnabled ? 'Freeze' : 'Unfreeze'}
                     </Text>
@@ -348,7 +354,7 @@ export const AppDetailModal: React.FC<AppDetailModalProps> = ({
                     style={[styles.actionBtn, { backgroundColor: colors.card, borderColor: colors.cardBorder }]}
                     onPress={handleForceStop}
                   >
-                    <Text style={styles.actionBtnIcon}>🛑</Text>
+                    <Ionicons name="stop-circle-outline" size={18} color={colors.danger} style={styles.actionBtnIcon} />
                     <Text style={[styles.actionBtnText, { color: colors.text }]}>Force Stop</Text>
                   </TouchableOpacity>
 
@@ -356,7 +362,7 @@ export const AppDetailModal: React.FC<AppDetailModalProps> = ({
                     style={[styles.actionBtn, { backgroundColor: colors.card, borderColor: colors.cardBorder }]}
                     onPress={handleClearData}
                   >
-                    <Text style={styles.actionBtnIcon}>🧹</Text>
+                    <Ionicons name="trash-bin-outline" size={18} color={colors.text} style={styles.actionBtnIcon} />
                     <Text style={[styles.actionBtnText, { color: colors.text }]}>Clear Data</Text>
                   </TouchableOpacity>
 
@@ -364,7 +370,7 @@ export const AppDetailModal: React.FC<AppDetailModalProps> = ({
                     style={[styles.actionBtn, { backgroundColor: colors.card, borderColor: colors.cardBorder }]}
                     onPress={handleExportApk}
                   >
-                    <Text style={styles.actionBtnIcon}>📦</Text>
+                    <Ionicons name="archive-outline" size={18} color={colors.text} style={styles.actionBtnIcon} />
                     <Text style={[styles.actionBtnText, { color: colors.text }]}>Export APK</Text>
                   </TouchableOpacity>
                 </>
@@ -372,10 +378,11 @@ export const AppDetailModal: React.FC<AppDetailModalProps> = ({
 
               {app.isUninstalledForUser && (
                 <TouchableOpacity
-                  style={[styles.restoreBtn, { backgroundColor: colors.primary }]}
+                  style={[styles.restoreBtn, { backgroundColor: colors.primary, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 }]}
                   onPress={handleRestore}
                 >
-                  <Text style={styles.restoreBtnText}>♻️ Restore System App (install-existing)</Text>
+                  <Ionicons name="refresh-outline" size={16} color="#070B14" />
+                  <Text style={styles.restoreBtnText}>Restore System App (install-existing)</Text>
                 </TouchableOpacity>
               )}
             </View>
@@ -412,9 +419,12 @@ export const AppDetailModal: React.FC<AppDetailModalProps> = ({
                   {loading ? (
                     <ActivityIndicator color="#FFF" />
                   ) : (
-                    <Text style={styles.uninstallBtnText}>
-                      🗑️ Uninstall App ({mode.toUpperCase()})
-                    </Text>
+                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                      <Ionicons name="trash-outline" size={16} color="#FFF" />
+                      <Text style={styles.uninstallBtnText}>
+                        Uninstall App ({mode.toUpperCase()})
+                      </Text>
+                    </View>
                   )}
                 </TouchableOpacity>
               </View>

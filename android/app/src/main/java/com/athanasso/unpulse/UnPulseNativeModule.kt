@@ -129,7 +129,15 @@ class UnPulseNativeModule(private val reactContext: ReactApplicationContext) :
 
   private fun executeShizukuCommand(command: String): Pair<Boolean, String> {
     return try {
-      val process = Shizuku.newProcess(arrayOf("sh", "-c", command), null, null)
+      // Shizuku.newProcess is private in Shizuku API 13+; invoke via reflection until migrated to UserService
+      val newProcessMethod = Shizuku::class.java.getDeclaredMethod(
+        "newProcess",
+        Array<String>::class.java,
+        Array<String>::class.java,
+        String::class.java
+      )
+      newProcessMethod.isAccessible = true
+      val process = newProcessMethod.invoke(null, arrayOf("sh", "-c", command), null, null) as Process
       val output = process.inputStream.bufferedReader().use { it.readText() }
       val error = process.errorStream.bufferedReader().use { it.readText() }
       val exitCode = process.waitFor()

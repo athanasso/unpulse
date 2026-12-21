@@ -8,7 +8,7 @@ const MainApp: React.FC = () => {
   const { colors } = useTheme();
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: colors.navBackground }} edges={['top', 'left', 'right']}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.navBackground }} edges={['top', 'bottom', 'left', 'right']}>
       <StatusBar style={colors.statusBar} />
       <HomeScreen />
     </SafeAreaView>
